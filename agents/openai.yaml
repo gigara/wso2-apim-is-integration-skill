@@ -1,0 +1,4 @@
+interface:
+  display_name: "WSO2 APIM + IS Integration"
+  short_description: "Automate WSO2 APIM and IS integration workflows"
+  default_prompt: "Set up and troubleshoot WSO2 API Manager + Identity Server integration end-to-end using Docker, key manager configuration, API publishing, subscriptions, and token validation."

@@ -1,0 +1,36 @@
+[server]
+hostname = "${apim_hostname}"
+node_ip = "127.0.0.1"
+base_path = "https://$ref{server.hostname}:${carbon.management.port}"
+offset = 0
+
+[super_admin]
+username = "${admin_username}"
+password = "${admin_password}"
+create_admin_account = true
+
+[database.apim_db]
+type = "h2"
+url = "jdbc:h2:./repository/database/WSO2AM_DB;AUTO_SERVER=TRUE"
+username = "wso2carbon"
+password = "wso2carbon"
+
+[database.shared_db]
+type = "h2"
+url = "jdbc:h2:./repository/database/WSO2SHARED_DB;AUTO_SERVER=TRUE"
+username = "wso2carbon"
+password = "wso2carbon"
+
+[apim.devportal]
+url = "https://${apim_external_host}:${apim_ui_port}/devportal"
+
+[apim.publisher]
+url = "https://${apim_external_host}:${apim_ui_port}/publisher"
+
+[apim.key_manager]
+service_url = "https://$ref{server.hostname}:${carbon.management.port}/services/"
+username = "${admin_username}"
+password = "${admin_password}"
+
+[apim.throttling]
+enable_data_publishing = false

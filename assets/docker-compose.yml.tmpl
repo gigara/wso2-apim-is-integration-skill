@@ -1,0 +1,21 @@
+services:
+  is:
+    image: wso2/wso2is:${IS_VERSION}
+    container_name: is
+    hostname: is
+    ports:
+      - "${IS_HTTPS_PORT:-9644}:9443"
+      - "${IS_HTTP_PORT:-9764}:9763"
+    restart: unless-stopped
+
+  apim:
+    image: wso2/wso2am:${APIM_VERSION}
+    container_name: apim
+    hostname: apim
+    depends_on:
+      - is
+    ports:
+      - "${APIM_UI_PORT:-9543}:9443"
+      - "${APIM_GW_HTTPS_PORT:-8343}:8243"
+      - "${APIM_GW_HTTP_PORT:-8380}:8280"
+    restart: unless-stopped
